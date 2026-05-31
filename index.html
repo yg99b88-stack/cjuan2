@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言基础期末测试卷</title>
+    <style>
+        :root {
+            --bg-color: #e5e0d8;       /* 莫兰迪低饱和背景色 */
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-main: #4a4a4a;      /* 柔和的深灰色 */
+            --text-light: #7a7a7a;
+            --accent-color: #8da399;   /* 莫兰迪绿 */
+            --accent-hover: #7b9187;
+            --correct-color: #9db597;  /* 柔和的绿色 */
+            --wrong-color: #c98b8b;    /* 柔和的红色 */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e5e0d8 0%, #d8e0e5 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9em;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .options label:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--accent-color);
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.8);
+            font-family: monospace;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+        }
+
+        .code-block {
+            background: rgba(240, 240, 240, 0.7);
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 40px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-left: 3px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .correct-ans { color: var(--correct-color); font-weight: bold; }
+        .wrong-ans { color: var(--wrong-color); font-weight: bold; }
+        
+        /* 针对不同题型的输入框宽度调整 */
+        .short-input { width: 80px; }
+        .long-input { width: 200px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>C语言基础期末测试卷</h1>
+    <div class="subtitle">模块覆盖：程序结构、数据对象、表达式、控制流与算法表示</div>
+
+    <form id="quizForm">
+        
+        <div class="section-title">一、单项选择题（每题3分，共30分）</div>
+        
+        <div class="question" id="q1">
+            <div class="question-text">1. C语言程序的执行总是从（ ）开始。</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. 包含文件中的第一个函数</label>
+                <label><input type="radio" name="q1" value="B"> B. main函数</label>
+                <label><input type="radio" name="q1" value="C"> C. 源程序中的第一个函数</label>
+                <label><input type="radio" name="q1" value="D"> D. 预处理指令</label>
+            </div>
+            <div class="explanation"><strong>正确答案：B。</strong>解析：不论main函数位于源程序的什么位置，C语言程序的执行总是从main函数开始，到main函数结束（或遇到exit等终止函数）。</div>
+        </div>
+
+        <div class="question" id="q2">
+            <div class="question-text">2. 下列选项中，合法的C语言标识符是（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. 3_array</label>
+                <label><input type="radio" name="q2" value="B"> B. int</label>
+                <label><input type="radio" name="q2" value="C"> C. _num1</label>
+                <label><input type="radio" name="q2" value="D"> D. a-b</label>
+            </div>
+            <div class="explanation"><strong>正确答案：C。</strong>解析：标识符只能由字母、数字和下划线组成，且不能以数字开头（排除A）。不能使用关键字（排除B）。不能包含减号等其他符号（排除D）。</div>
+        </div>
+
+        <div class="question" id="q3">
+            <div class="question-text">3. 若有定义 `int a = 7; float x = 2.5, y = 4.7;`，则表达式 `x + a % 3 * (int)(x + y) % 2 / 4` 的值是（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. 2.500000</label>
+                <label><input type="radio" name="q3" value="B"> B. 2.750000</label>
+                <label><input type="radio" name="q3" value="C"> C. 3.500000</label>
+                <label><input type="radio" name="q3" value="D"> D. 0.000000</label>
+            </div>
+            <div class="explanation"><strong>正确答案：A。</strong>解析：(x+y)为7.2，强制转换(int)后为7。a%3即7%3=1。接下来计算乘除求余：1 * 7 % 2 / 4。结合性从左到右：1*7=7，7%2=1，1/4（整数除法）=0。最后 2.5 + 0 = 2.5。</div>
+        </div>
+
+        <div class="question" id="q4">
+            <div class="question-text">4. 以下哪个选项会导致死循环？</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. <code>for(int i=0; i<10; i++)</code></label>
+                <label><input type="radio" name="q4" value="B"> B. <code>while(0) { }</code></label>
+                <label><input type="radio" name="q4" value="C"> C. <code>for(;;) { }</code></label>
+                <label><input type="radio" name="q4" value="D"> D. <code>do { } while(0);</code></label>
+            </div>
+            <div class="explanation"><strong>正确答案：C。</strong>解析：<code>for(;;)</code>省略了所有条件，默认条件恒为真，是标准的无限循环（死循环）写法。</div>
+        </div>
+
+        <div class="question" id="q5">
+            <div class="question-text">5. 若有定义 `int a = 1, b = 2, c = 3;`，执行表达式 `(a > b) && (c++)` 后，变量 `c` 的值为（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. 2</label>
+                <label><input type="radio" name="q5" value="B"> B. 3</label>
+                <label><input type="radio" name="q5" value="C"> C. 4</label>
+                <label><input type="radio" name="q5" value="D"> D. 1</label>
+            </div>
+            <div class="explanation"><strong>正确答案：B。</strong>解析：逻辑与运算(&&)具有短路特性。因为 `(a > b)` 即 1 > 2 为假(0)，整个逻辑表达式必然为假，编译器不会计算右侧的 `(c++)`，因此 c 的值保持不变，仍为3。</div>
+        </div>
+
+        <div class="question" id="q6">
+            <div class="question-text">6. 以下程序的输出结果是（ ）。
+<div class="code-block">int a = 1, b = 0;
+switch (a) {
+    case 1: b++; 
+    case 2: b++; break;
+    default: b--;
+}
+printf("%d", b);</div>
+            </div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A. 1</label>
+                <label><input type="radio" name="q6" value="B"> B. 2</label>
+                <label><input type="radio" name="q6" value="C"> C. 0</label>
+                <label><input type="radio" name="q6" value="D"> D. 3</label>
+            </div>
+            <div class="explanation"><strong>正确答案：B。</strong>解析：a为1，进入case 1。执行b++，b变为1。由于case 1没有break语句，发生“穿透（fall-through）”继续执行case 2，b++，b变为2。遇到break跳出switch。</div>
+        </div>
+
+        <div class="question" id="q7">
+            <div class="question-text">7. 逗号表达式 `(a = 3 * 4, a * 2), a + 5` 的值是（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. 12</label>
+                <label><input type="radio" name="q7" value="B"> B. 24</label>
+                <label><input type="radio" name="q7" value="C"> C. 17</label>
+                <label><input type="radio" name="q7" value="D"> D. 29</label>
+            </div>
+            <div class="explanation"><strong>正确答案：C。</strong>解析：逗号表达式从左向右计算，整个表达式的值为最右侧表达式的值。首先计算 `a = 12`，然后计算 `a * 2` (24，但未赋值)，最后计算 `a + 5`，即 12 + 5 = 17。</div>
+        </div>
+
+        <div class="question" id="q8">
+            <div class="question-text">8. 在C语言中，以下赋值语句合法的是（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. <code>a = b + c = 5;</code></label>
+                <label><input type="radio" name="q8" value="B"> B. <code>a = 5, b = 6, c = 7;</code></label>
+                <label><input type="radio" name="q8" value="C"> C. <code>a + b = c;</code></label>
+                <label><input type="radio" name="q8" value="D"> D. <code>int a = b = c = 5;</code></label>
+            </div>
+            <div class="explanation"><strong>正确答案：B。</strong>解析：赋值运算符左侧必须是一个可修改的左值（变量）。A中 `b+c=5` 错误；C中 `a+b` 不是左值；D中在定义时连等错误（b和c未提前定义）。B是一个合法的逗号表达式。</div>
+        </div>
+
+        <div class="question" id="q9">
+            <div class="question-text">9. 假设有变量 `int x = 5;`，要使用 `scanf` 输入变量的值，下列写法正确的是（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A. <code>scanf("%d", x);</code></label>
+                <label><input type="radio" name="q9" value="B"> B. <code>scanf("%f", &x);</code></label>
+                <label><input type="radio" name="q9" value="C"> C. <code>scanf("%d", &x);</code></label>
+                <label><input type="radio" name="q9" value="D"> D. <code>scanf("%d\n", &x);</code></label>
+            </div>
+            <div class="explanation"><strong>正确答案：C。</strong>解析：scanf需要传递变量的内存地址，使用取地址符 `&`，且对于int类型需使用格式说明符 `%d`。D中的 `\n` 会导致输入时需要多输入非空白字符，是极易犯的错误写法。</div>
+        </div>
+
+        <div class="question" id="q10">
+            <div class="question-text">10. 表达式 `9 & 5` 的值是（按位与运算）（ ）。</div>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> A. 1</label>
+                <label><input type="radio" name="q10" value="B"> B. 4</label>
+                <label><input type="radio" name="q10" value="C"> C. 5</label>
+                <label><input type="radio" name="q10" value="D"> D. 13</label>
+            </div>
+            <div class="explanation"><strong>正确答案：A。</strong>解析：9的二进制是1001，5的二进制是0101。按位与(&)：1001 & 0101 = 0001，转换回十进制即为1。</div>
+        </div>
+
+        <div class="section-title">二、填空题（每题4分，共20分）</div>
+
+        <div class="question" id="f1">
+            <div class="question-text">1. 若要判断一个整型变量 <code>x</code> 是否为偶数，条件表达式可以写为：<code>x % 2 == <input type="text" id="ans_f1" class="short-input" data-ans="0"></code>。</div>
+            <div class="explanation"><strong>正确答案：0。</strong>解析：对2求余数为0即为偶数。</div>
+        </div>
+
+        <div class="question" id="f2">
+            <div class="question-text">2. 若有字符型变量 <code>char c = 'A';</code>，执行语句 <code>c = c + 3;</code> 后，变量 <code>c</code> 对应的字符是 <code><input type="text" id="ans_f2" class="short-input" data-ans="D"></code>。（注意填写大写英文字母）。</div>
+            <div class="explanation"><strong>正确答案：D。</strong>解析：字符在内存中以ASCII码存储。'A'加上3向后偏移三个字母，变为'D'。</div>
+        </div>
+
+        <div class="question" id="f3">
+            <div class="question-text">3. 使用条件运算符（三目运算符）重写以下语句：<br>
+                <code>if(a > b) max = a; else max = b;</code><br>
+                等价于：<code>max = (a > b) ? <input type="text" id="ans_f3" class="short-input" data-ans="a"> : b;</code>
+            </div>
+            <div class="explanation"><strong>正确答案：a。</strong>解析：条件运算符格式为 `条件 ? 表达式1 : 表达式2`，条件为真取表达式1的值。</div>
+        </div>
+
+        <div class="question" id="f4">
+            <div class="question-text">4. 表示数学关系 $10 \le x < 20$ 的C语言逻辑表达式应写为：<code>x >= 10 <input type="text" id="ans_f4" class="short-input" data-ans="&&"> x < 20</code>。</div>
+            <div class="explanation"><strong>正确答案：&&。</strong>解析：C语言中不能连写不等式，必须用逻辑与(`&&`)将两个条件连接。</div>
+        </div>
+
+        <div class="question" id="f5">
+            <div class="question-text">5. C语言中的 <code>++i</code> 是先对变量 <code>i</code> 自增，然后再使用它的值；而 <code>i++</code> 是先使用 <code>i</code> 的值，然后再 <code><input type="text" id="ans_f5" class="short-input" data-ans="自增"></code>。（填两个汉字）</div>
+            <div class="explanation"><strong>正确答案：自增。</strong>解析：考察前缀自增和后缀自增的基本概念。后缀自增表示“先用后加”。</div>
+        </div>
+
+        <div class="section-title">三、程序阅读题（写出程序的运行结果，每题10分，共30分）</div>
+
+        <div class="question" id="r1">
+            <div class="question-text">1. 阅读以下程序，写出输出结果：
+<div class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int sum = 0, i = 1;
+    while(i <= 5) {
+        if(i == 3) {
+            i++;
+            continue;
+        }
+        sum += i;
+        i++;
+    }
+    printf("%d", sum);
+    return 0;
+}</div>
+            输出结果：<input type="text" id="ans_r1" class="short-input" data-ans="12">
+            </div>
+            <div class="explanation"><strong>正确答案：12。</strong>解析：循环累加1到5。当i等于3时，执行i++变为4并continue跳过本次累加。所以实际累加的是1、2、4、5。1+2+4+5=12。</div>
+        </div>
+
+        <div class="question" id="r2">
+            <div class="question-text">2. 阅读以下程序，写出输出结果：
+<div class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int i = 5;
+    while(i--) {
+        if(i < 3) break;
+    }
+    printf("%d", i);
+    return 0;
+}</div>
+            输出结果：<input type="text" id="ans_r2" class="short-input" data-ans="2">
+            </div>
+            <div class="explanation"><strong>正确答案：2。</strong>解析：考察后置自减与循环。<br>
+            第一次判断：i=5为真，判断后i变为4。i<3(4<3)假。<br>
+            第二次判断：i=4为真，判断后i变为3。i<3(3<3)假。<br>
+            第三次判断：i=3为真，判断后i变为2。i<3(2<3)真，执行break跳出。<br>
+            打印此时的i，为2。</div>
+        </div>
+
+        <div class="question" id="r3">
+            <div class="question-text">3. 阅读以下程序，写出输出结果：
+<div class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a = 0;
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 2; j++) {
+            a++;
+        }
+    }
+    printf("%d", a);
+    return 0;
+}</div>
+            输出结果：<input type="text" id="ans_r3" class="short-input" data-ans="6">
+            </div>
+            <div class="explanation"><strong>正确答案：6。</strong>解析：考察多重循环（嵌套循环）。外层循环执行3次(0,1,2)，内层循环每次执行2次(0,1)。总共执行 3 * 2 = 6 次。a初始为0，自增6次后结果为6。</div>
+        </div>
+
+        <div class="section-title">四、程序填空题（每空10分，共20分）</div>
+
+        <div class="question" id="c1">
+            <div class="question-text">1. 以下程序的功能是：求 1 到 100 之间所有整数的和。请将程序补充完整。
+<div class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int sum = 0;
+    for(int i = 1; i <= 100; <input type="text" id="ans_c1" class="short-input" data-ans="i++">) {
+        sum = sum + i;
+    }
+    printf("Sum is %d\n", sum);
+    return 0;
+}</div>
+            </div>
+            <div class="explanation"><strong>正确答案：i++ （或 ++i / i=i+1 等）。</strong>解析：for循环的第三个表达式用于更新循环变量，每次循环让i增加1。</div>
+        </div>
+
+        <div class="question" id="c2">
+            <div class="question-text">2. 以下程序的功能是：输入两个整数，找出其中的最大值并输出。请将程序补充完整。
+<div class="code-block">#include &lt;stdio.h&gt;
+int main() {
+    int a, b, max;
+    scanf("%d %d", &a, &b);
+    if (a > b) {
+        <input type="text" id="ans_c2" class="short-input" data-ans="max = a">;
+    } else {
+        max = b;
+    }
+    printf("Max is %d\n", max);
+    return 0;
+}</div>
+            </div>
+            <div class="explanation"><strong>正确答案：max = a。</strong>解析：分支结构的基本应用。如果条件(a > b)为真，则说明a大，需要将a赋值给max保存。</div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="submitQuiz()">交卷并查看批改结果</button>
+
+        <div id="resultBox" class="result-box"></div>
+    </form>
+</div>
+
+<script>
+    function submitQuiz() {
+        let score = 0;
+        const form = document.getElementById('quizForm');
+        
+        // Disable submit button
+        const btn = document.querySelector('.btn-submit');
+        btn.disabled = true;
+        btn.innerText = "已交卷";
+        btn.style.backgroundColor = "#aaa";
+
+        // 1. 批改单项选择题 (10题, 3分/题)
+        const mcqAnswers = {
+            q1: 'B', q2: 'C', q3: 'A', q4: 'C', q5: 'B',
+            q6: 'B', q7: 'C', q8: 'B', q9: 'C', q10: 'A'
+        };
+
+        for (let q in mcqAnswers) {
+            const el = document.getElementById(q);
+            const userAns = form.elements[q].value;
+            const explanation = el.querySelector('.explanation');
+            explanation.style.display = 'block';
+
+            if (userAns === mcqAnswers[q]) {
+                score += 3;
+                el.style.borderLeft = "4px solid var(--correct-color)";
+            } else {
+                el.style.borderLeft = "4px solid var(--wrong-color)";
+            }
+        }
+
+        // 2. 批改填空题 & 程序题 (通用文本匹配逻辑)
+        const textQuestions = ['f1', 'f2', 'f3', 'f4', 'f5', 'r1', 'r2', 'r3', 'c1', 'c2'];
+        const textScores = {
+            f1: 4, f2: 4, f3: 4, f4: 4, f5: 4, // 填空 4分/题
+            r1: 10, r2: 10, r3: 10,            // 程序阅读 10分/题
+            c1: 10, c2: 10                     // 程序填空 10分/题
+        };
+
+        textQuestions.forEach(q => {
+            const inputEl = document.getElementById('ans_' + q);
+            const el = document.getElementById(q);
+            const explanation = el.querySelector('.explanation');
+            
+            // 获取用户答案（去除两端空格，转小写方便比对特殊题）
+            let userAns = inputEl.value.trim().replace(/\s+/g, '');
+            let correctAns = inputEl.getAttribute('data-ans').replace(/\s+/g, '');
+
+            explanation.style.display = 'block';
+            inputEl.readOnly = true;
+
+            // 特殊判断（如程序填空允许 i++ 或 ++i）
+            let isCorrect = false;
+            if (q === 'c1' && (userAns === 'i++' || userAns === '++i' || userAns === 'i=i+1' || userAns === 'i+=1')) {
+                isCorrect = true;
+            } else if (q === 'c2' && (userAns === 'max=a' || userAns === 'max=a;')) {
+                isCorrect = true;
+            } else if (userAns === correctAns || userAns.toUpperCase() === correctAns.toUpperCase()) {
+                isCorrect = true;
+            }
+
+            if (isCorrect) {
+                score += textScores[q];
+                inputEl.style.backgroundColor = "var(--correct-color)";
+                inputEl.style.color = "#fff";
+                inputEl.style.borderColor = "var(--correct-color)";
+                el.style.borderLeft = "4px solid var(--correct-color)";
+            } else {
+                inputEl.style.backgroundColor = "var(--wrong-color)";
+                inputEl.style.color = "#fff";
+                inputEl.style.borderColor = "var(--wrong-color)";
+                el.style.borderLeft = "4px solid var(--wrong-color)";
+            }
+        });
+
+        // 禁用所有选项
+        const radios = document.querySelectorAll('input[type="radio"]');
+        radios.forEach(r => r.disabled = true);
+
+        // 显示总分
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `你的总得分为：<span style="font-size: 1.5em; color: ${score >= 60 ? 'var(--correct-color)' : 'var(--wrong-color)'};">${score}</span> / 100 分。`;
+        
+        // 滚动到顶部查看结果
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
